@@ -37,7 +37,7 @@ npm test
 No package installation is necessary for the unit tests. The optional end-to-end browser test uses Playwright:
 
 ```sh
-npm install --no-save --package-lock=false playwright@1.51.1
+npm install --no-save --package-lock=false playwright@1.62.1
 npx playwright install chromium
 node tests/browser-smoke.cjs
 ```
