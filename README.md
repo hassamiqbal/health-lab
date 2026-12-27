@@ -34,7 +34,15 @@ Open **http://localhost:8000**. Use a local HTTP server rather than opening inde
 npm test
 ```
 
-No package installation is necessary.
+No package installation is necessary for the unit tests. The optional end-to-end browser test uses Playwright:
+
+```sh
+npm install --no-save --package-lock=false playwright@1.51.1
+npx playwright install chromium
+node tests/browser-smoke.cjs
+```
+
+GitHub Actions runs the unit and browser smoke tests.
 
 ## Deploy with GitHub Pages
 
@@ -56,6 +64,7 @@ All paths are relative, so this also works on another static web host.
 | `app.js` | UI, validation, local storage, chart and exports |
 | `assets/training.webp` | Original generated, faceless workout photography |
 | `tests/calculations.test.js` | Unit tests and safety boundary checks |
+| `tests/browser-smoke.cjs` | End-to-end browser interaction and mobile overflow tests |
 | `METHODS.md` | Formulas, sources and limitations |
 
 ## Safety and scope
