@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef0e9">
+<meta name="description" content="Health Lab — a privacy-first fitness dashboard for energy estimates, strength training and personal progress.">
+<title>Health Lab — Fitness & strength planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to calculator</a>
+<header class="top">
+  <div class="top-inner"><a class="brand" href="#top"><span class="brandmark" aria-hidden="true">HL</span>Health Lab</a>
+    <nav aria-label="Primary"><a href="#calculator">Calculator</a><a href="#training">Training</a><a href="#progress">Progress</a></nav>
+    <span class="privacy"><span aria-hidden="true">●</span> On-device only</span>
+  </div>
+</header>
+<main id="top" class="wrap">
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-text"><p class="eyebrow">Fitness · Strength · Wellbeing</p><h1 id="headline">Build strength.<br>Track what matters.</h1><p>Estimate energy needs, plan your gym sessions and follow your progress — at your own pace.</p><a class="button primary" href="#calculator">Build my plan <span aria-hidden="true">↗</span></a></div>
+    <div class="hero-photo"><img src="assets/training.webp" alt="Faceless fitness photography showing dumbbell pressing, a seated cable row and a goblet squat."></div>
+  </section>
+  <section id="calculator" class="section">
+    <div class="section-head"><div><p class="eyebrow">Your profile</p><h2>Fitness calculator</h2></div><p>Estimates for generally healthy adults aged 20–78.</p></div>
+    <div class="calculator-grid">
+      <form id="profile-form" class="panel profile">
+        <h3>Personal measurements</h3>
+        <div class="field-grid">
+          <label>Age (years)<input id="age" type="number" min="20" max="78" value="" placeholder="30" required></label>
+          <label>Equation coefficient<select id="coefficient" required><option value="">Select</option><option value="male">Male coefficient</option><option value="female">Female coefficient</option></select></label>
+          <label>Height (cm)<input id="height" type="number" min="130" max="225" step="0.1" placeholder="175" required></label>
+          <label>Current weight (kg)<input id="weight" type="number" min="40" max="250" step="0.1" placeholder="80" required></label>
+          <label class="wide">Usual weekly activity<select id="activity"><option value="sedentary">Mostly seated / little activity</option><option value="light">Light activity most days</option><option value="moderate" selected>Moderately active / regular exercise</option><option value="high">Very active / physical routine</option></select></label>
+          <label>Primary focus<select id="goal"><option value="maintain">Maintain &amp; recompose</option><option value="lose">Gradual fat loss</option><option value="strength">Build strength</option></select></label>
+          <label>Goal weight (kg)<input id="target" type="number" min="40" max="250" step="0.1" placeholder="Optional"></label>
+          <label class="wide">Measured body fat (%)<input id="bodyFat" type="number" min="5" max="60" step="0.1" placeholder="Optional — from a measurement"></label>
+        </div>
+        <details class="small"><summary>About the equation and activity level</summary><p>Mifflin–St Jeor uses two original population coefficients. These are not gender identity labels. Select the most applicable coefficient for your situation; if uncertain, seek an individualized estimate. Choose habitual activity including exercise, not your desired routine.</p></details>
+        <label class="check"><input type="checkbox" id="eligible"><span>I am generally healthy, not pregnant or breastfeeding, and do not have a current or past eating disorder, unexplained weight change, or a condition/medication affecting energy needs. <small>Leave unchecked if unsure; intake estimates will remain unavailable.</small></span></label>
+        <div class="actions"><button class="button primary" type="submit">Calculate my estimates</button><button id="demo" class="button subtle" type="button">Try sample data</button></div>
+        <p id="profile-error" class="error" role="alert"></p>
+      </form>
+      <div class="results" id="results" aria-live="polite">
+        <div class="metrics">
+          <div class="metric panel"><p>Body mass index</p><div class="value" id="bmi-value">—</div><span id="bmi-category">Screening indicator only</span></div>
+          <div class="metric panel"><p>Resting energy</p><div class="value" id="ree-value">—</div><span>Estimated kcal / day</span></div>
+          <div class="metric panel"><p>Total daily energy</p><div class="value" id="tdee-value">—</div><span>Estimated kcal / day</span></div>
+          <div class="metric panel"><p>Goal distance</p><div class="value" id="goal-value">—</div><span id="goal-caption">Optional weight goal</span></div>
+        </div>
+        <article class="panel intake"><p class="eyebrow" id="intake-kind">Daily intake estimate</p><div class="value" id="intake-value">—</div><p id="intake-note">Complete the profile to see educational estimates. No intake target is calculated without the eligibility check.</p></article>
+        <article class="panel bodycomp"><h3>Body composition</h3><div class="composition-bar" aria-hidden="true"><div id="fat-segment"></div></div><div class="legend"><div><span class="dot fat"></span> Fat mass <strong id="fat-value">—</strong></div><div><span class="dot lean"></span> Fat-free mass <strong id="lean-value">—</strong></div></div><p class="small">Fat-free mass includes water, bone and organs; it is not a measurement of skeletal muscle. BMI cannot distinguish muscle from fat.</p></article>
+      </div>
+    </div>
+    <article class="panel activity-panel"><div><h3>Activity energy estimate</h3><p>Optional: estimate a completed session. Total daily energy already includes your usual activity; do not add this as a required burn target or subtract it from food.</p></div><form id="activity-form" class="activity-form"><label>Intensity<select id="intensity"><option value="easy">Easy movement</option><option value="moderate">Moderate movement</option><option value="brisk">Vigorous movement</option></select></label><label>Minutes<input id="minutes" type="number" min="1" max="180" step="1" value="25" required></label><button class="button secondary" type="submit">Estimate</button></form><div class="activity-result" id="activity-result" aria-live="polite">Enter your profile first.</div></article>
+  </section>
+  <section id="training" class="section">
+    <div class="section-head"><div><p class="eyebrow">Your routine</p><h2>Push / Pull / Legs</h2></div><p>Original 3-day starter split, with room to recover.</p></div>
+    <div class="week" aria-label="Example weekly schedule"><span class="day active">Mon <strong>Push</strong></span><span class="day">Tue <strong>Recovery</strong></span><span class="day active">Wed <strong>Pull</strong></span><span class="day">Thu <strong>Recovery</strong></span><span class="day active">Fri <strong>Legs</strong></span><span class="day">Sat <strong>Easy movement</strong></span><span class="day">Sun <strong>Rest</strong></span></div>
+    <div class="training-grid" id="workouts"></div>
+    <article class="panel training-note"><div><h3>Progress without rushing</h3><p>Warm up for 5–10 minutes and use lighter practice sets. Choose a load that leaves 2–3 comfortable reps in reserve. When all sets reach the upper rep range with good form, make a small load increase next session. Start with fewer sets if you are new.</p></div><div><h3>Cardio &amp; recovery</h3><p>Build towards regular moderate activity as tolerated; general adult guidance includes at least 150 minutes per week and muscle-strengthening on at least two days. Take rest days, fuel adequately, and stop if you experience sharp pain, faintness or chest pain.</p></div></article>
+  </section>
+  <section id="progress" class="section">
+    <div class="section-head"><div><p class="eyebrow">Your progress</p><h2>Personal training log</h2></div><p>Record trends rather than chasing daily fluctuations.</p></div>
+    <div class="progress-grid">
+      <form id="measurement-form" class="panel"><h3>Log a check-in</h3><div class="field-grid"><label>Date<input type="date" id="checkin-date" required></label><label>Weight (kg)<input id="checkin-weight" type="number" min="40" max="250" step=".1" required placeholder="Optional profile weight" ></label><label>Waist (cm)<input id="checkin-waist" type="number" min="40" max="200" step=".1" placeholder="Optional"></label><label>Body fat (%)<input id="checkin-fat" type="number" min="5" max="60" step=".1" placeholder="Optional"></label></div><button class="button primary" type="submit">Save check-in</button><p id="checkin-error" class="error" role="alert"></p></form>
+      <article class="panel trend-panel"><div class="chart-head"><h3>Weight history</h3><span id="trend-summary" class="small">No check-ins yet</span></div><canvas id="chart" role="img" aria-label="Weight history; values also appear in the check-ins table."></canvas><p id="chart-note" class="small">Log measurements when helpful; fluctuations reflect many factors, including hydration.</p></article>
+    </div>
+    <article class="panel"><div class="table-head"><h3>Check-ins</h3><button id="export" class="button subtle" type="button">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Weight (kg)</th><th>Waist (cm)</th><th>Body fat (%)</th><th>Fat-free (kg)</th><th>Action</th></tr></thead><tbody id="measurements"></tbody></table></div></article>
+    <div class="progress-grid strength-grid"><form id="strength-form" class="panel"><h3>Log a working set</h3><div class="field-grid"><label class="wide">Exercise<select id="lift-exercise"></select></label><label>Date<input type="date" id="lift-date" required></label><label>Load (kg)<input type="number" id="lift-load" min="0" max="500" step="0.25" required></label><label>Reps<input type="number" id="lift-reps" min="1" max="60" step="1" required></label><label>Sets completed<input type="number" id="lift-sets" min="1" max="10" step="1" value="1" required></label></div><button class="button primary" type="submit">Save strength set</button><p id="lift-error" class="error" role="alert"></p></form>
+      <article class="panel"><div class="table-head"><h3>Strength history</h3><button id="export-strength" class="button subtle" type="button">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Exercise</th><th>kg</th><th>Sets × reps</th><th>Action</th></tr></thead><tbody id="strength-logs"></tbody></table></div></article>
+    </div>
+  </section>
+  <section class="panel privacy-panel"><div><h3>Your data stays on this device</h3><p>Measurements, training logs and exercise checkmarks are stored in your browser, not sent to a server. Anyone with access to your browser profile may see them. Export before clearing or changing browsers.</p></div><button id="clear" type="button" class="button danger">Clear local data</button></section>
+  <footer><div><strong>Health Lab</strong><p>Educational estimates, not medical advice. No guaranteed weight or muscle outcome.</p></div><a href="METHODS.md">Methods &amp; limitations</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
