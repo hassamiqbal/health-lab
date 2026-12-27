@@ -39,16 +39,16 @@ function renderProfile(p, persist=true){
   $('fat-segment').parentElement.style.background=r.composition?'#476b59':'#e3e8e1';
   if(persist){state.profile=p;save();}
   if(!$('checkin-weight').value)$('checkin-weight').value=p.weight;
-  write('profile-error','');write('activity-result',p.eligible?'Choose duration and intensity for a completed session.':'Activity energy estimates require the eligibility check.');
+  $('profile-error').classList.remove('sample-note');write('profile-error','');write('activity-result',p.eligible?'Choose duration and intensity for a completed session.':'Activity energy estimates require the eligibility check.');
 }
 $('profile-form').addEventListener('submit',e=>{
   e.preventDefault();
-  try{renderProfile(getProfile());}catch(err){write('profile-error',err.message);}
+  try{renderProfile(getProfile());}catch(err){$('profile-error').classList.remove('sample-note');write('profile-error',err.message);}
 });
 $('demo').addEventListener('click',()=>{
   // Synthetic sample, never based on a person's actual profile.
   const sample={age:35,height:178,weight:82,coefficient:'male',activity:'moderate',goal:'maintain',target:80,bodyFat:23,eligible:true};
-  fill(sample);renderProfile(sample,false);write('profile-error','Sample only — calculate to save your own profile.');
+  fill(sample);renderProfile(sample,false);$('profile-error').classList.add('sample-note');write('profile-error','Sample only — calculate to save your own profile.');
 });
 $('activity-form').addEventListener('submit',e=>{
   e.preventDefault();

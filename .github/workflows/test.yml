@@ -21,5 +21,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.62.1
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/browser-smoke.cjs
+      - name: Run browser smoke test
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v google-chrome)" node tests/browser-smoke.cjs
+          else
+            npx playwright install --with-deps chromium
+            node tests/browser-smoke.cjs
+          fi

@@ -13,7 +13,7 @@ const { spawn } = require('node:child_process');
       if(i===39) throw Error('Local HTTP server not ready.');
       await new Promise(r=>setTimeout(r,250));
     }
-    browser=await chromium.launch({headless:true});
+    browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE}:{})});
     const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(url,{waitUntil:'networkidle'});
